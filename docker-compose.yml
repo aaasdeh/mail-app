@@ -1,0 +1,12 @@
+services:
+  mail-app:
+    build: .
+    container_name: mail_app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18080:80"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/var/www/html/data
+      - ./tmp:/var/www/html/tmp
